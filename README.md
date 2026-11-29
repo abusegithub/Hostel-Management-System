@@ -223,25 +223,22 @@ Developed as a hostel administration and management project.
 
 This project is currently available for educational and development purposes. A formal open-source licence has not yet been selected.
 
-## Application Preview
+## Application Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.jpeg)
 
 ### Student Admission
-![Student Admission](screenshots/student-admission.png)
+![Student Admission](screenshots/student-admission.jpeg)
 
 ### Student Catalogue
-![Student Catalogue](screenshots/student-catalogue.png)
-
-### Hostel & Room Management
-![Hostel Rooms](screenshots/rooms.png)
+![Student Catalogue](screenshots/student-catalogue.jpeg)
 
 ### Room Allocation
-![Room Allocation](screenshots/room-allocation.png)
-
-### Fee Management
-![Fee Management](screenshots/fees.png)
+![Room Allocation](screenshots/room-allocation.jpeg)
 
 ### Attendance
-![Attendance](screenshots/attendance.png)
+![Attendance](screenshots/attendance.jpeg)
+
+### Login
+![Login](screenshots/login.jpeg)
