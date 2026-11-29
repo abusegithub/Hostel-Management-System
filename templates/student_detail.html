@@ -1,0 +1,104 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">STUDENT PROFILE · {{ student.admission_no }}</p>
+<h1>{{ student.full_name }}</h1>
+<p class="muted">{{ student.course }} · Year {{ student.academic_year }} · {{ student.hostel }} Hostel</p>
+</div>
+<a class="btn btn-outline-primary" href="{{ url_for('student_edit',sid=student.id) }}">Edit profile</a>
+</div>
+<div class="profile-grid">
+<div class="panel">
+<div class="profile-head">
+<div class="profile-avatar">{{ student.full_name[:1]|upper }}</div>
+<div>
+<h3>{{ student.full_name }}</h3>
+<span class="course-pill">{{ student.course }}</span> <span class="status">{{ student.status }}</span>
+</div>
+</div>
+<div class="detail-grid">
+<div>
+<small>Admission number</small>
+<b>{{ student.admission_no }}</b>
+</div>
+<div>
+<small>Annual course fee</small>
+<b>₹{{ '{:,.0f}'.format(annual_fees[student.course]) }}</b>
+</div>
+<div>
+<small>Course / year</small>
+<b>{{ student.course }} · {{ student.academic_year }}</b>
+</div>
+<div>
+<small>Hostel</small>
+<b>{{ student.hostel }}</b>
+</div>
+<div>
+<small>Student phone</small>
+<b>{{ student.phone }}</b>
+</div>
+<div>
+<small>Email</small>
+<b>{{ student.email or 'Not provided' }}</b>
+</div>
+<div>
+<small>Guardian</small>
+<b>{{ student.guardian_name }}</b>
+</div>
+<div>
+<small>Guardian phone</small>
+<b>{{ student.guardian_phone }}</b>
+</div>
+<div>
+<small>Emergency contact</small>
+<b>{{ student.emergency_phone or 'Not provided' }}</b>
+</div>
+<div>
+<small>Blood group</small>
+<b>{{ student.blood_group or 'Not provided' }}</b>
+</div>
+<div class="full">
+<small>Address</small>
+<b>{{ student.address or 'Not provided' }}</b>
+</div>
+</div>
+</div>
+<div class="panel">
+<h3>Hostel stay</h3>{% if allocation %}<div class="room-highlight">Room {{ allocation.room.room_number }}<small>{{ allocation.room.hostel }} · {{ allocation.room.floor }}</small>
+</div>
+<p class="muted">Allocated {{ allocation.start_date.strftime('%d %b %Y') }}</p>{% else %}<p class="muted">No active room allocation.</p>{% endif %}<hr>
+<h3>Fee overview</h3>
+<div class="money">₹{{ '{:,.2f}'.format(total_paid) }}<small> total paid</small>
+</div>{% if current_user.role in ['Principal','Manager','Master Admin'] %}<form method="post" action="{{ url_for('generate_next_year',sid=student.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-outline-primary btn-sm">Generate next year's fee plan</button>
+</form>{% else %}{% endif %}</div>
+</div>{% if current_user.role in ['Principal','Manager','Master Admin'] %}<div class="panel table-panel">
+<div class="panel-head">
+<h3>Yearly fee installments</h3>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>YEAR</th>
+<th>INSTALLMENT</th>
+<th>AMOUNT</th>
+<th>PAID</th>
+<th>DUE DATE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>{% for i in student.installments|sort(attribute='academic_year') %}<tr>
+<td>{{ i.academic_year }}</td>
+<td>{{ i.installment_no }} of 2</td>
+<td>₹{{ '{:,.2f}'.format(i.amount|float) }}</td>
+<td>₹{{ '{:,.2f}'.format(i.paid_amount|float) }}</td>
+<td>{{ i.due_date.strftime('%d %b %Y') }}</td>
+<td>{{ i.status }}</td>
+</tr>{% else %}<tr>
+<td colspan="6" class="empty">No fee plan yet.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endif %}{% endblock %}
+

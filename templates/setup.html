@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block title %}Initial setup · Deepganga{% endblock %}{% block auth_content %}
+<div class="setup-wrap">
+<div class="setup-card">
+<img class="setup-lotus" src="{{ url_for('static',filename='images/lotus.svg') }}">
+<p class="eyebrow">HOSTEL MANAGEMENT SYSTEM · INITIAL SETUP</p>
+<h1>Create system accounts</h1>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<div class="alert alert-{{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="staff-setup">
+<span class="role-pill">Master Admin</span>
+<div class="form-grid">
+<div>
+<label>Full name</label>
+<input class="form-control" name="master_name" required>
+</div>
+<div>
+<label>Username</label>
+<input class="form-control" name="master_user" required>
+</div>
+<div class="full">
+<label>Password</label>
+<input class="form-control password-field" type="password" name="master_pass" minlength="8" autocomplete="new-password" required>
+<small class="field-help">8+ characters, uppercase, lowercase, number and special character.</small>
+</div>
+</div>
+</div>
+{% for role in roles %}{% set n=loop.index %}<div class="staff-setup">
+<span class="role-pill">{{ role }}</span>
+<div class="form-grid">
+<div>
+<label>Full name</label>
+<input class="form-control" name="name_{{ n }}" required>
+</div>
+<div>
+<label>Username</label>
+<input class="form-control" name="user_{{ n }}" required>
+</div>
+<div class="full">
+<label>Password</label>
+<input class="form-control password-field" type="password" name="pass_{{ n }}" minlength="8" autocomplete="new-password" required>
+<small class="field-help">8+ characters, uppercase, lowercase, number and special character.</small>
+</div>
+</div>
+</div>{% endfor %}
+<button class="btn btn-primary w-100 py-3">Create accounts</button>
+</form>
+</div>
+</div>{% endblock %}

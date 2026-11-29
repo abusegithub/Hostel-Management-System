@@ -1,0 +1,114 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">STUDENT CATALOGUE</p>
+<h1>{{ 'Edit student profile' if student else 'New student admission' }}</h1>
+</div>
+</div>
+<form method="post" class="panel form-panel">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h3 class="form-section-title">Academic & personal details</h3>
+<div class="form-grid">{% if not student %}<div>
+<label>Admission number *</label>
+<input class="form-control" name="admission_no" required placeholder="DG-2026-001">
+</div>{% else %}<div>
+<label>Admission number</label>
+<input class="form-control" value="{{ student.admission_no }}" disabled>
+</div>{% endif %}<div>
+<label>Full name *</label>
+<input class="form-control" name="full_name" value="{{ student.full_name if student else '' }}" required>
+</div>{% if not student %}<div>
+<label>Course *</label>
+<select class="form-select" name="course" required>
+<option value="">Select course</option>
+<option value="BSc Nursing">BSc Nursing</option>
+<option value="GNM">GNM</option>
+</select>
+</div>
+<div>
+<label>Academic year</label>
+<select class="form-select" name="academic_year" id="academic-year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select>
+</div>
+<div>
+<label>Hostel *</label>
+<select class="form-select" name="hostel" required>
+<option value="">Select hostel</option>
+<option>Girls</option>
+<option>Boys</option>
+</select>
+</div>
+<div>
+<label>Gender *</label>
+<select class="form-select" name="gender" required>
+<option value="">Select gender</option>
+<option>Female</option>
+<option>Male</option>
+</select>
+</div>
+<div>
+<label>Batch</label>
+<input class="form-control" name="batch" placeholder="2026-2027">
+</div>
+<div>
+<label>Date of birth</label>
+<input class="form-control" type="date" name="dob">
+</div>
+<div>
+<label>Admission date *</label>
+<input class="form-control" type="date" name="admission_date" value="{{ today.isoformat() }}" required>
+</div>{% else %}<div>
+<label>Course</label>
+<input class="form-control" value="{{ student.course }}" disabled>
+</div>
+<div>
+<label>Hostel</label>
+<input class="form-control" value="{{ student.hostel }}" disabled>
+</div>
+<div>
+<label>Academic year</label>
+<input class="form-control" value="{{ student.academic_year }}" disabled>
+</div>
+<div>
+<label>Status</label>
+<select class="form-select" name="status">
+<option {% if student.status=='Active' %}selected{% endif %}>Active</option>
+<option {% if student.status=='Inactive' %}selected{% endif %}>Inactive</option>
+</select>
+</div>{% endif %}</div>
+<h3 class="form-section-title mt-4">Contact & guardian details</h3>
+<div class="form-grid">
+<div>
+<label>Student phone *</label>
+<input class="form-control phone-field" name="phone" value="{{ student.phone if student else '' }}" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
+</div>
+<div>
+<label>Email</label>
+<input class="form-control" type="email" name="email" value="{{ student.email if student else '' }}">
+</div>
+<div>
+<label>Guardian name *</label>
+<input class="form-control" name="guardian_name" value="{{ student.guardian_name if student else '' }}" required>
+</div>
+<div>
+<label>Guardian phone *</label>
+<input class="form-control phone-field" name="guardian_phone" value="{{ student.guardian_phone if student else '' }}" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
+</div>
+<div>
+<label>Emergency contact</label>
+<input class="form-control phone-field" name="emergency_phone" value="{{ student.emergency_phone if student else '' }}" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number">
+</div>
+<div>
+<label>Blood group</label>
+<select class="form-select" name="blood_group">
+<option value="">Select</option>{% for b in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}<option {% if student and student.blood_group==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select>
+</div>
+<div class="full">
+<label>Permanent address</label>
+<textarea class="form-control" name="address" rows="2">{{ student.address if student else '' }}</textarea>
+</div>
+</div>
+<div class="form-actions">
+<a class="btn btn-light" href="{{ url_for('students') }}">Cancel</a>
+<button class="btn btn-primary">Save student</button>
+</div>
+</form>{% endblock %}
+

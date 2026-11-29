@@ -1,0 +1,83 @@
+{% extends 'base.html' %}{% block title %}Staff accounts · Hostel Management System{% endblock %}{% block content %}
+<div class="page-intro">
+<div>
+<p class="eyebrow">SYSTEM ADMINISTRATION</p>
+<h1>Staff accounts</h1>
+</div>
+</div>
+<div class="panel form-panel">
+<h3 class="form-section-title">Create staff account</h3>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+<div>
+<label>Full name</label>
+<input class="form-control" name="full_name" required>
+</div>
+<div>
+<label>Username</label>
+<input class="form-control" name="username" required>
+</div>
+<div>
+<label>Role</label>
+<select class="form-select" name="role" required>{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select>
+</div>
+<div>
+<label>Password</label>
+<input class="form-control password-field" type="password" name="password" minlength="8" autocomplete="new-password" required>
+<small class="field-help">8+ characters with uppercase, lowercase, number and special character.</small>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary">Create account</button>
+</div>
+</form>
+</div>
+<div class="panel table-panel">
+<div class="panel-head">
+<h3>All accounts</h3>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>NAME / USERNAME</th>
+<th>ROLE</th>
+<th>STATUS</th>
+<th>UPDATE ACCOUNT</th>
+<th>RESET PASSWORD</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>{% for member in staff %}<tr>
+<td>
+<b>{{ member.full_name }}</b>
+<small class="table-sub">{{ member.username }}</small>
+</td>
+<td>{{ member.role }}</td>
+<td>{{ 'Active' if member.active else 'Inactive' }}</td>
+<td>
+<form class="staff-edit-form" method="post" action="{{ url_for('staff_update',staff_id=member.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input class="form-control form-control-sm" name="full_name" value="{{ member.full_name }}" required>
+<input class="form-control form-control-sm" name="username" value="{{ member.username }}" required>
+<select class="form-select form-select-sm" name="role">{% for role in roles %}<option {% if member.role==role %}selected{% endif %}>{{ role }}</option>{% endfor %}</select>
+<button class="btn btn-sm btn-outline-primary">Save</button>
+</form>
+</td>
+<td>
+<form method="post" action="{{ url_for('staff_password',staff_id=member.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input class="form-control form-control-sm password-field" type="password" name="password" placeholder="New password" minlength="8" required>
+<button class="btn btn-sm btn-outline-primary mt-1">Reset</button>
+</form>
+</td>
+<td>{% if member.id != current_user.id %}<form method="post" action="{{ url_for('staff_toggle',staff_id=member.id) }}" data-confirm="Change this account's active status?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-sm btn-outline-danger">{{ 'Deactivate' if member.active else 'Activate' }}</button>
+</form>{% endif %}</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}

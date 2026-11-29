@@ -1,0 +1,62 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">BED MANAGEMENT</p>
+<h1>Room allocation</h1>
+</div>
+</div>
+<form method="post" class="panel form-panel">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+<div>
+<label>Student</label>
+<select class="form-select" name="student_id" required>
+<option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.admission_no }} · {{ s.full_name }} ({{ s.hostel }})</option>{% endfor %}</select>
+</div>
+<div>
+<label>Available room</label>
+<select class="form-select" name="room_id" required>
+<option value="">Select room</option>{% for r in rooms %}{% if counts[r.id]<r.capacity %}<option value="{{ r.id }}">{{ r.room_number }} · {{ r.hostel }} · {{ counts[r.id] }}/4 occupied</option>{% endif %}{% endfor %}</select>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary">Allocate room</button>
+</div>
+</form>
+<div class="panel table-panel">
+<div class="panel-head">
+<h3>Active allocations</h3>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>STUDENT</th>
+<th>ADMISSION NO.</th>
+<th>HOSTEL</th>
+<th>ROOM</th>
+<th>FLOOR</th>
+<th>START DATE</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>{% for a in allocations %}<tr>
+<td>{{ a.student.full_name }}</td>
+<td>{{ a.student.admission_no }}</td>
+<td>{{ a.room.hostel }}</td>
+<td>{{ a.room.room_number }}</td>
+<td>{{ a.room.floor }}</td>
+<td>{{ a.start_date.strftime('%d %b %Y') }}</td>
+<td>
+<form method="post" action="{{ url_for('checkout',aid=a.id) }}" data-confirm="Check this student out?">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-sm btn-outline-danger">Check out</button>
+</form>
+</td>
+</tr>{% else %}<tr>
+<td colspan="7" class="empty">No active allocations.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

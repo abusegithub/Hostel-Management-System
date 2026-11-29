@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}Staff login · Hostel Management System{% endblock %}{% block auth_content %}<div class="login-screen">
+<div class="login-art">
+<img src="{{ url_for('static',filename='images/lotus.svg') }}">
+<p class="eyebrow">DEEPGANGA · NURSING COLLEGE</p>
+<h1>A place to learn.<br>
+<em>A place to belong.</em>
+</h1>
+<p>Hostel operations, resident records and fee management in one organized space.</p>
+<small>GIRLS HOSTEL · BOYS HOSTEL · SHARED MESS</small>
+</div>
+<div class="login-panel">
+<div class="login-box">
+<img class="login-lotus" src="{{ url_for('static',filename='images/lotus.svg') }}">
+<p class="eyebrow">STAFF PORTAL</p>
+<h2>Welcome back</h2>
+<p class="muted">Sign in with your authorized staff account.</p>{% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<div class="alert alert-{{ c }}">{{ m }}</div>{% endfor %}{% endwith %}<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label>
+<input class="form-control" name="username" required>
+<label>Password</label>
+<input class="form-control password-field" type="password" name="password" autocomplete="current-password" required>
+<button class="btn btn-primary w-100 mt-4 py-3">Sign in →</button>
+</form>
+<small class="security-note">Access is restricted to authorized hostel staff.</small>
+</div>
+</div>
+</div>{% endblock %}
+

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">PAYMENT HISTORY</p>
+<h1>Payment receipts</h1>
+</div>
+<a class="btn btn-outline-primary" href="{{ url_for('fees') }}">Fee management →</a>
+</div>
+<div class="panel table-panel">
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>RECEIPT NUMBER</th>
+<th>STUDENT</th>
+<th>COURSE</th>
+<th>INSTALLMENT</th>
+<th>AMOUNT</th>
+<th>METHOD</th>
+<th>DATE</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>{% for p in payments %}<tr>
+<td>
+<b>{{ p.receipt_no }}</b>
+</td>
+<td>{{ p.installment.student.full_name }}</td>
+<td>{{ p.installment.student.course }}</td>
+<td>{{ p.installment.installment_no }} of 2</td>
+<td>₹{{ '{:,.2f}'.format(p.amount|float) }}</td>
+<td>{{ p.method }}</td>
+<td>{{ p.paid_at.strftime('%d %b %Y') }}</td>
+<td>
+<a href="{{ url_for('receipt',pid=p.id) }}">Open receipt →</a>
+</td>
+</tr>{% else %}<tr>
+<td colspan="8" class="empty">No payments recorded yet.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

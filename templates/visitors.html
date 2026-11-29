@@ -1,0 +1,64 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">GUEST REGISTER</p>
+<h1>Visitor register</h1>
+</div>
+</div>
+<form method="post" class="panel form-panel">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+<div>
+<label>Visiting student</label>
+<select class="form-select" name="student_id" required>
+<option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} · {{ s.hostel }}</option>{% endfor %}</select>
+</div>
+<div>
+<label>Visitor name</label>
+<input class="form-control" name="visitor_name" required>
+</div>
+<div>
+<label>Phone</label>
+<input class="form-control phone-field" name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number">
+</div>
+<div>
+<label>Purpose</label>
+<input class="form-control" name="purpose">
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary">Record visitor</button>
+</div>
+</form>
+<div class="panel table-panel">
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>VISITOR</th>
+<th>STUDENT</th>
+<th>PHONE</th>
+<th>PURPOSE</th>
+<th>CHECK IN</th>
+<th>CHECK OUT</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>{% for v in visitors %}<tr>
+<td>{{ v.visitor_name }}</td>
+<td>{{ v.student.full_name }}</td>
+<td>{{ v.phone or '—' }}</td>
+<td>{{ v.purpose or '—' }}</td>
+<td>{{ v.check_in.strftime('%d %b %Y %I:%M %p') }}</td>
+<td>{{ v.check_out.strftime('%d %b %Y %I:%M %p') if v.check_out else 'Inside' }}</td>
+<td>{% if not v.check_out %}<form method="post" action="{{ url_for('visitor_checkout',vid=v.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-sm btn-outline-primary">Check out</button>
+</form>{% endif %}</td>
+</tr>{% else %}<tr>
+<td colspan="7" class="empty">No visitors recorded.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

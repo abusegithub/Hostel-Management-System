@@ -1,0 +1,69 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">PROPERTY DIRECTORY</p>
+<h1>Hostels & facilities</h1>
+</div>
+</div>
+<div class="hostel-summary">
+<div class="panel">
+<span class="hostel-tag girls">GIRLS HOSTEL</span>
+<h2>25 rooms · 100 beds</h2>
+<div class="floor-line">
+<span>Ground floor</span>
+<b>13 rooms</b>
+</div>
+<div class="floor-line">
+<span>First floor</span>
+<b>12 rooms</b>
+</div>
+</div>
+<div class="panel">
+<span class="hostel-tag boys">BOYS HOSTEL</span>
+<h2>8 rooms · 32 beds</h2>
+<div class="floor-line">
+<span>Ground floor</span>
+<b>8 rooms</b>
+</div>
+<div class="floor-line">
+<span>Study space</span>
+<b>1 study room</b>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head">
+<h3>Room inventory</h3>
+<small class="muted">4 students per room</small>
+</div>
+<div class="room-list">{% for r,n in room_data %}<div class="room-chip">
+<b>{{ r.room_number }}</b>
+<small>{{ r.hostel }} · {{ r.floor }}</small>
+<span>{{ n }}/{{ r.capacity }} occupied</span>
+</div>{% endfor %}</div>
+</div>
+<div class="panel table-panel">
+<div class="panel-head">
+<h3>Facilities & shared spaces</h3>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>HOSTEL</th>
+<th>FACILITY</th>
+<th>FLOOR</th>
+<th>QUANTITY</th>
+</tr>
+</thead>
+<tbody>{% for f in facilities %}<tr>
+<td>{{ f.hostel }}</td>
+<td>
+<b>{{ f.name }}</b>
+</td>
+<td>{{ f.floor }}</td>
+<td>{{ f.quantity }}</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

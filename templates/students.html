@@ -1,0 +1,54 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">RESIDENT RECORDS</p>
+<h1>Student catalogue</h1>
+</div>
+<a class="btn btn-primary" href="{{ url_for('student_add') }}">＋ Add student</a>
+</div>
+<form class="filter-bar" method="get">
+<input class="form-control" name="q" value="{{ q }}" placeholder="Search name, admission number or phone">
+<select class="form-select" name="hostel">
+<option value="">All hostels</option>
+<option value="Girls" {% if hostel=='Girls' %}selected{% endif %}>Girls</option>
+<option value="Boys" {% if hostel=='Boys' %}selected{% endif %}>Boys</option>
+</select>
+<select class="form-select" name="course">
+<option value="">All courses</option>
+<option value="BSc Nursing" {% if course=='BSc Nursing' %}selected{% endif %}>BSc Nursing</option>
+<option value="GNM" {% if course=='GNM' %}selected{% endif %}>GNM</option>
+</select>
+<button class="btn btn-outline-primary">Filter</button>
+</form>
+<div class="panel table-panel">
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>STUDENT</th>
+<th>ADMISSION NO.</th>
+<th>COURSE</th>
+<th>YEAR</th>
+<th>HOSTEL</th>
+<th>PHONE</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody>{% for s in students %}<tr>
+<td>
+<a href="{{ url_for('student_detail',sid=s.id) }}">
+<b>{{ s.full_name }}</b>
+</a>
+</td>
+<td>{{ s.admission_no }}</td>
+<td>{{ s.course }}</td>
+<td>{{ s.academic_year }}</td>
+<td>{{ s.hostel }}</td>
+<td>{{ s.phone }}</td>
+<td>{{ s.status }}</td>
+</tr>{% else %}<tr>
+<td colspan="7" class="empty">No matching student records.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

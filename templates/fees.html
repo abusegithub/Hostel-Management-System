@@ -1,0 +1,73 @@
+{% extends 'base.html' %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">STUDENT FINANCE</p>
+<h1>Fee management</h1>
+</div>
+<a class="btn btn-outline-primary" href="{{ url_for('receipts') }}">View receipts →</a>
+</div>
+<div class="fee-rate-row">
+<div>
+<b>BSc Nursing</b>
+<strong>₹60,000 <small>/ year</small>
+</strong>
+<span>2 installments of ₹30,000</span>
+</div>
+<div>
+<b>GNM</b>
+<strong>₹50,000 <small>/ year</small>
+</strong>
+<span>2 installments of ₹25,000</span>
+</div>
+</div>
+<div class="panel table-panel">
+<div class="panel-head">
+<h3>Student installment ledger</h3>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>STUDENT</th>
+<th>COURSE</th>
+<th>YEAR</th>
+<th>INSTALLMENT</th>
+<th>AMOUNT</th>
+<th>PAID</th>
+<th>BALANCE</th>
+<th>DUE</th>
+<th>STATUS</th>
+<th>RECORD PAYMENT</th>
+</tr>
+</thead>
+<tbody>{% for i in installments %}<tr>
+<td>
+<b>{{ i.student.full_name }}</b>
+<small class="table-sub">{{ i.student.admission_no }}</small>
+</td>
+<td>{{ i.student.course }}</td>
+<td>{{ i.academic_year }}</td>
+<td>{{ i.installment_no }} / 2</td>
+<td>₹{{ '{:,.0f}'.format(i.amount|float) }}</td>
+<td>₹{{ '{:,.0f}'.format(i.paid_amount|float) }}</td>
+<td>₹{{ '{:,.0f}'.format((i.amount-i.paid_amount)|float) }}</td>
+<td>{{ i.due_date.strftime('%d %b %Y') }}</td>
+<td>{{ i.status }}</td>
+<td>{% if i.status!='Paid' %}<form class="pay-form" method="post" action="{{ url_for('pay',iid=i.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input class="form-control form-control-sm" name="amount" type="number" min="0.01" max="{{ i.amount-i.paid_amount }}" step="0.01" placeholder="Amount" required>
+<select class="form-select form-select-sm" name="method">
+<option>Cash</option>
+<option>UPI</option>
+<option>Bank transfer</option>
+<option>Card</option>
+</select>
+<input class="form-control form-control-sm" name="reference" placeholder="Ref.">
+<button class="btn btn-sm btn-primary">Record</button>
+</form>{% else %}Complete{% endif %}</td>
+</tr>{% else %}<tr>
+<td colspan="10" class="empty">No fee records. Add a student to generate their first two installments.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+

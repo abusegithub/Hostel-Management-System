@@ -1,0 +1,100 @@
+{% extends 'base.html' %}{% block title %}Dashboard · Deepganga{% endblock %}{% block content %}<div class="page-intro">
+<div>
+<p class="eyebrow">HOSTEL OVERVIEW</p>
+<h1>Good day, {{ current_user.full_name.split()[0] }}.</h1>
+</div>
+<a class="btn btn-primary" href="{{ url_for('student_add') }}">＋ Register student</a>
+</div>
+<div class="stat-grid">
+<div class="stat">
+<span>Active residents</span>
+<strong>{{ students_count }}</strong>
+<small>{{ girls_count }} girls · {{ boys_count }} boys</small>
+</div>
+<div class="stat">
+<span>Girls hostel capacity</span>
+<strong>{{ girls_beds }}</strong>
+</div>
+<div class="stat">
+<span>Boys hostel capacity</span>
+<strong>{{ boys_beds }}</strong>
+</div>
+<div class="stat">
+<span>Open complaints</span>
+<strong>{{ open_complaints }}</strong>
+</div>
+</div>
+<div class="two-col">
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>Hostel occupancy</h3>
+<p>Active student residents</p>
+</div>
+<span class="live">LIVE</span>
+</div>
+<div class="occupancy-row">
+<span>Girls hostel</span>
+<b>{{ girls_count }} / 100</b>
+</div>
+<div class="progress">
+<div class="progress-bar" style="width:{{ [girls_count,100]|min }}%">
+</div>
+</div>
+<div class="occupancy-row">
+<span>Boys hostel</span>
+<b>{{ boys_count }} / 32</b>
+</div>
+<div class="progress">
+<div class="progress-bar boys-bar" style="width:{{ [boys_count/32*100,100]|min }}%">
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head">
+<div>
+<h3>Fee summary</h3>
+<p>Recorded fee payments</p>
+</div>
+<span class="rupee-icon">₹</span>
+</div>
+<small class="muted">Total collected</small>
+<strong class="money">₹{{ '{:,.2f}'.format(collected|float) }}</strong>
+<hr>
+<small class="muted">Outstanding installments</small>
+<strong class="money due">₹{{ '{:,.2f}'.format(pending|float) }}</strong></div>
+</div>
+<div class="panel table-panel">
+<div class="panel-head">
+<div>
+<h3>Recently registered students</h3>
+<p>Latest catalogue entries</p>
+</div>
+<a href="{{ url_for('students') }}">View catalogue →</a>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr>
+<th>STUDENT</th>
+<th>ADMISSION NO.</th>
+<th>COURSE</th>
+<th>HOSTEL</th>
+<th>PHONE</th>
+</tr>
+</thead>
+<tbody>{% for s in recent %}<tr>
+<td>
+<a href="{{ url_for('student_detail',sid=s.id) }}">{{ s.full_name }}</a>
+</td>
+<td>{{ s.admission_no }}</td>
+<td>{{ s.course }}</td>
+<td>{{ s.hostel }}</td>
+<td>{{ s.phone }}</td>
+</tr>{% else %}<tr>
+<td colspan="5" class="empty">No student records yet.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</div>{% endblock %}
+
